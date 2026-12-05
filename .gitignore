@@ -1,0 +1,12 @@
+# Keep local raw source folders untouched on disk while pushing clean staged assets/media/
+open screen/
+open screen 2/
+open screen 3/
+vid1/
+vid2/
+vid3/
+vid4- love explanation/
+vid5 -how i see her/
+VID-6/
+.DS_Store
+Thumbs.db

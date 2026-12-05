@@ -1,0 +1,95 @@
+{
+    "chapters":  [
+                     {
+                         "audioSrc":  "assets/media/ch1-audio.mp3",
+                         "desc":  "A dreamy visual memory paired with my personal recording for you.",
+                         "visuals":  [
+                                         {
+                                             "src":  "assets/media/ch1-vis1.mp4",
+                                             "type":  "video"
+                                         }
+                                     ],
+                         "kicker":  "Chapter 1 • Video \u0026 Voice",
+                         "audioLabel":  "rec-1 (Background Track)",
+                         "title":  "Chapter 1 — Where Our Story Glows"
+                     },
+                     {
+                         "audioSrc":  "assets/media/ch2-audio.wav",
+                         "desc":  "Moments that replay in my heart, told in my own voice.",
+                         "visuals":  [
+                                         {
+                                             "src":  "assets/media/ch2-vis1.mp4",
+                                             "type":  "video"
+                                         }
+                                     ],
+                         "kicker":  "Chapter 2 • Video \u0026 Recording",
+                         "audioLabel":  "Recording (Background Track)",
+                         "title":  "Chapter 2 — Heartbeats \u0026 Feelings"
+                     },
+                     {
+                         "audioSrc":  "assets/media/ch3-audio.mp3",
+                         "desc":  "Tamil Kavithai and memories dedicated to you while Kannaana Kanne plays in the background.",
+                         "visuals":  [
+                                         {
+                                             "caption":  "“உன் விழி பார்த்த நொடி முதல், என் இதயத்தின் துடிப்பு உன் பேரை மட்டுமே சொல்கிறது...”",
+                                             "alt":  "Chapter 3 — Kannaana Kanne photo 1",
+                                             "type":  "image",
+                                             "src":  "assets/media/ch3-vis1.png"
+                                         },
+                                         {
+                                             "caption":  "“கண்ணான கண்ணே... நீ என் உலகத்தின் அழகு!”",
+                                             "src":  "assets/media/chapter-3-photo.jpg",
+                                             "alt":  "Portrait in traditional white shirt and veshti dedicated to Kaviya",
+                                             "type":  "image",
+                                             "height":  1448,
+                                             "width":  1086
+                                         }
+                                     ],
+                         "kicker":  "Chapter 3 • Photos \u0026 Song",
+                         "audioLabel":  "Kannaana Kanne (Background Song)",
+                         "title":  "Chapter 3 — Kannaana Kanne"
+                     },
+                     {
+                         "audioSrc":  "",
+                         "desc":  "Putting into words why my heart chose only you, Kaviya.",
+                         "visuals":  [
+                                         {
+                                             "hasOwnAudio":  true,
+                                             "type":  "video",
+                                             "src":  "assets/media/ch4-vis1.mp4"
+                                         }
+                                     ],
+                         "kicker":  "Chapter 4 • Video Story",
+                         "audioLabel":  "",
+                         "title":  "Chapter 4 — Love Explanation"
+                     },
+                     {
+                         "audioSrc":  "",
+                         "desc":  "Through my eyes, you are grace, light, and everything beautiful.",
+                         "visuals":  [
+                                         {
+                                             "hasOwnAudio":  true,
+                                             "type":  "video",
+                                             "src":  "assets/media/ch5-vis1.mp4"
+                                         }
+                                     ],
+                         "kicker":  "Chapter 5 • Video Story",
+                         "audioLabel":  "",
+                         "title":  "Chapter 5 — How I See Her"
+                     },
+                     {
+                         "audioSrc":  "",
+                         "desc":  "Our sixth chapter unfolding in my own voice and feelings for you.",
+                         "visuals":  [
+                                         {
+                                             "hasOwnAudio":  true,
+                                             "type":  "video",
+                                             "src":  "assets/media/ch6-vis1.mp4"
+                                         }
+                                     ],
+                         "kicker":  "Chapter 6 • Video Story",
+                         "audioLabel":  "",
+                         "title":  "Chapter 6 — Forever With You"
+                     }
+                 ]
+}

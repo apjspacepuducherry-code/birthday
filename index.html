@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 21st Birthday Kaviya | My Angel &amp; Living Poem</title>
+  <meta name="description" content="An interactive advance birthday and 21st birthday surprise crafted for Kaviya (06/12/2005) with Tamil Kavithai, starlight wishes, and love.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Noto+Serif+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to birthday surprise</a>
+
+  <!-- Ambient starfield, fireworks & sky lanterns canvas -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+  <!-- Live region for screen-reader status announcements -->
+  <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Opening Screen Video Entrance (Plays Part 1 -> Part 2 -> Part 3 with sound, then enters the birthday site) -->
+  <section id="envelope-intro" class="envelope-stage" aria-label="Opening birthday video">
+    <div class="envelope-card intro-video-card">
+      <p class="eyebrow">A Celestial Surprise • 06 Dec 2005 → 06 Dec 2026</p>
+      <p class="tamil-whisper" lang="ta">என் தேவதை காவியாவிற்கு...</p>
+      <span id="intro-part-badge" class="progress-badge">Opening Surprise • Part 1 of 3</span>
+
+      <div class="intro-video-frame">
+        <video
+          id="intro-video"
+          src="assets/media/open-screen.mp4"
+          controls
+          playsinline
+          preload="auto"
+          aria-label="Opening birthday surprise video for Kaviya"
+        ></video>
+        <button type="button" id="intro-tap-play-btn" class="intro-tap-play-btn" hidden>
+          <span class="btn btn-primary btn-glow">▶ Play Opening Video With Sound 🔊</span>
+        </button>
+      </div>
+
+      <p class="intro-note">
+        Watch all three opening surprise videos, then step into your <strong>21st birthday universe</strong> filled with memories, Tamil poetry, and all my love.
+      </p>
+
+      <div class="intro-btn-row">
+        <button type="button" id="intro-sound-btn" class="btn btn-secondary">
+          <span>Mute Intro</span>
+          <span aria-hidden="true">🔇</span>
+        </button>
+        <button type="button" id="intro-next-part-btn" class="btn btn-ghost">
+          <span id="intro-next-part-label">Watch Part 2 →</span>
+        </button>
+        <button type="button" id="open-surprise-btn" class="btn btn-primary btn-glow">
+          <span>Enter Kaviya’s Surprise</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Top Navigation & Accessibility Controls -->
+  <header class="site-header" inert>
+    <nav class="top-nav" aria-label="Birthday chapters">
+      <a href="#hero-section" class="brand-mark">
+        <span class="brand-initial" aria-hidden="true">✦</span>
+        <span>Kaviya <span class="brand-age">21</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#countdown-section">Countdown</a></li>
+        <li><a href="#birth-moon-section">Moon</a></li>
+        <li><a href="#album-section">Album</a></li>
+        <li><a href="#constellations-section">21 Stars</a></li>
+        <li><a href="#tamil-section" lang="ta">கவிதை</a></li>
+        <li><a href="#cake-section">Cake</a></li>
+        <li><a href="#open-when-section">Secrets</a></li>
+        <li><a href="#gifts-section">Gifts</a></li>
+      </ul>
+
+      <div class="control-cluster">
+        <button type="button" id="music-toggle-btn" class="btn-icon" aria-label="Play birthday music box">
+          <span aria-hidden="true" class="icon-glyph">🎵</span>
+          <span class="btn-label">Play Music</span>
+        </button>
+        <button type="button" id="motion-toggle-btn" class="btn-icon" aria-label="Pause background animations">
+          <span aria-hidden="true" class="icon-glyph">⏸</span>
+          <span class="btn-label">Pause Motion</span>
+        </button>
+        <button type="button" id="personalize-open-btn" class="btn-icon" aria-label="Personalize sender name and note">
+          <span aria-hidden="true" class="icon-glyph">✎</span>
+          <span class="btn-label">Personalize</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" inert>
+    <!-- ACT I: HERO & ADVANCE/BIRTHDAY MODE -->
+    <section id="hero-section" class="hero-section section-shell">
+      <div class="hero-badge" id="celebration-mode-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="mode-badge-text">Advance Birthday Countdown • Dec 6, 2026</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-kicker" id="hero-kicker-text">Advance Happy 21st Birthday,</span>
+        <span class="hero-name">My Angel Kaviya</span>
+      </h1>
+
+      <p class="hero-tamil-subtitle" lang="ta">
+        “வானம் சேராத நிலவொன்று மண்ணில் உதித்த நாள் — டிசம்பர் 6, 2005”
+      </p>
+
+      <p class="hero-lead">
+        Your name, <em>Kaviya</em>, literally means <strong>a timeless poem</strong> —
+        and since <time datetime="2005-12-06">06/12/2005</time>, you have been the brightest verse written across this universe.
+        Click anywhere in the night sky to scatter golden hearts and stars.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" id="open-letter-btn" class="btn btn-primary">
+          <span>Read My Love Letter</span>
+          <span aria-hidden="true">💌</span>
+        </button>
+        <button type="button" id="preview-midnight-btn" class="btn btn-secondary">
+          <span id="preview-btn-text">Preview Midnight Fireworks</span>
+          <span aria-hidden="true">🎆</span>
+        </button>
+        <button type="button" id="replay-intro-btn" class="btn btn-ghost">
+          <span>Replay Opening Video</span>
+          <span aria-hidden="true">🎬</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT II: TEMPORAL COUNTDOWN & LIFE MILESTONES -->
+    <section id="countdown-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Every Second Closer to Your 21st</p>
+        <h2>Time Measured in Love</h2>
+        <p class="section-subtitle" id="countdown-caption">
+          Counting down to December 6, 2026 at midnight (IST) — the exact moment you turn 21.
+        </p>
+      </div>
+
+      <div class="countdown-grid" role="timer" aria-live="off" aria-label="Countdown to Kaviya's 21st birthday">
+        <div class="time-card">
+          <span class="time-value" id="cd-days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-card">
+          <span class="time-value" id="cd-hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-card">
+          <span class="time-value" id="cd-minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-card">
+          <span class="time-value" id="cd-seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="milestone-strip">
+        <article class="milestone-pill">
+          <h3>Born Under Winter Stars</h3>
+          <p><time datetime="2005-12-06">06 December 2005</time> • Sagittarius ✨</p>
+        </article>
+        <article class="milestone-pill">
+          <h3>Days You’ve Blessed This Earth</h3>
+          <p id="days-alive-text">Calculating celestial days…</p>
+        </article>
+        <article class="milestone-pill">
+          <h3>Your Birthstone Aura</h3>
+          <p>Turquoise &amp; Blue Topaz — calm, luminous &amp; rare</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT II-B: THE MOON ON THE NIGHT SHE WAS BORN (06/12/2005) -->
+    <section id="birth-moon-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Celestial Keepsake • 06 December 2005</p>
+        <h2>The Moon the Night You Were Born</h2>
+        <p class="section-subtitle">
+          This is the exact moon that illuminated the night sky on December 6, 2005 — the moment the world first met you.
+        </p>
+      </div>
+
+      <div class="moon-showcase">
+        <figure class="moon-figure">
+          <div class="moon-frame">
+            <div class="moon-orbit-ring" aria-hidden="true"></div>
+            <img
+              src="assets/birth-moon.jpg"
+              alt="Waxing crescent moon in the night sky on December 6, 2005, the night Kaviya was born"
+              width="1024"
+              height="1024"
+              loading="lazy"
+              class="birth-moon-img"
+            >
+          </div>
+          <figcaption class="moon-caption">
+            Lunar Phase on <time datetime="2005-12-06">06/12/2005</time> • Waxing Crescent
+          </figcaption>
+        </figure>
+
+        <div class="moon-story">
+          <p class="moon-tamil-poem" lang="ta">
+            “வானம் சேராத நிலவொன்று மண்ணில் உதித்த நாள் — டிசம்பர் 6, 2005.<br>
+            அன்று இரவு வானில் ஒளிர்ந்த அதே வெள்ளி நிலவு, இன்று உன் 21-வது ஆண்டிலும் உனக்கெனவே பிரகாசிக்கிறது!”
+          </p>
+          <p class="moon-english-copy">
+            On that winter night in 2005, a delicate silver crescent hung quietly above the Earth — as if the sky itself held its breath to welcome you, Kaviya. Twenty-one years later, you still carry that same calm, luminous magic wherever you walk.
+          </p>
+          <dl class="moon-facts">
+            <div class="moon-fact-item">
+              <dt>Birth Night</dt>
+              <dd><time datetime="2005-12-06">December 6, 2005</time></dd>
+            </div>
+            <div class="moon-fact-item">
+              <dt>Lunar Symbolism</dt>
+              <dd>New beginnings, gentle wonder &amp; rising light</dd>
+            </div>
+          </dl>
+          <div>
+            <button type="button" id="moonbeam-burst-btn" class="btn btn-secondary">
+              Send Silver Moonbeams ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II-C: VIDEO & PHOTO LOVE ALBUM (vid1 - VID-6) -->
+    <section id="album-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Video &amp; Photo Story • With Background Soundtrack</p>
+        <h2>Our Love Album</h2>
+        <p class="section-subtitle">
+          Six chapters crafted from my heart — each video and photo plays seamlessly with its song in the background.
+        </p>
+      </div>
+
+      <div class="album-cinema-card">
+        <div class="album-stage-header">
+          <div class="album-meta">
+            <span id="album-chapter-badge" class="progress-badge">Chapter 1 of 6</span>
+            <h3 id="album-chapter-title">Chapter 1 — Where Our Story Glows</h3>
+            <p id="album-chapter-desc" class="album-chapter-desc">
+              A gentle visual moment paired with my voice message just for you.
+            </p>
+          </div>
+          <button type="button" id="play-album-movie-btn" class="btn btn-primary">
+            <span id="play-album-movie-label">Play Full Album Movie ▶</span>
+          </button>
+        </div>
+
+        <div class="album-viewport" id="album-viewport">
+          <video
+            id="album-video"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="Love album video chapter"
+          ></video>
+
+          <figure id="album-photo-figure" class="album-photo-figure" hidden>
+            <img
+              id="album-photo-img"
+              src="assets/media/chapter-3-kavithai.png"
+              alt="Romantic portrait paired with golden Tamil love poetry"
+              width="2400"
+              height="1792"
+              loading="lazy"
+            >
+            <figcaption id="album-photo-caption" class="album-photo-caption" lang="ta">
+              “உன் விழி பார்த்த நொடி முதல், என் இதயத்தின் துடிப்பு உன் பேரை மட்டுமே சொல்கிறது...”
+            </figcaption>
+          </figure>
+        </div>
+
+        <div id="album-slide-controls" class="album-slide-controls" hidden>
+          <button type="button" id="album-slide-prev-btn" class="btn btn-ghost">‹ Prev Visual</button>
+          <span id="album-slide-badge" class="progress-badge">Visual 1 of 2</span>
+          <button type="button" id="album-slide-next-btn" class="btn btn-ghost">Next Visual ›</button>
+        </div>
+
+        <div id="album-audio-wrap" class="album-audio-wrap">
+          <div class="album-audio-label">
+            <span aria-hidden="true">🎧</span>
+            <span id="album-audio-title">Chapter Audio Track</span>
+          </div>
+          <audio id="album-audio" controls preload="metadata"></audio>
+        </div>
+
+        <div class="album-nav-controls">
+          <button type="button" id="album-prev-btn" class="btn btn-ghost">← Previous Chapter</button>
+          <button type="button" id="album-next-btn" class="btn btn-secondary">Next Chapter →</button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scroll-Driven Album Carousel -->
+      <div class="album-carousel-wrap">
+        <p class="carousel-hint">Swipe or scroll horizontally across all 6 album chapters</p>
+        <ul id="album-scroller" class="album-scroller" tabindex="0" aria-label="Album chapters">
+          <!-- Populated dynamically via JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACT III: 21 CONSTELLATIONS FOR HER 21ST BIRTHDAY -->
+    <section id="constellations-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">21 Reasons • 21 Years of You</p>
+        <h2>21 Stars in Kaviya’s Sky</h2>
+        <p class="section-subtitle">
+          Tap each star to uncover 21 things I adore about you.
+          <span id="stars-progress-text" class="progress-badge">0 of 21 stars lit</span>
+        </p>
+      </div>
+
+      <div class="constellation-controls">
+        <button type="button" id="reveal-next-star-btn" class="btn btn-secondary">
+          Light Next Star ✨
+        </button>
+        <button type="button" id="reveal-all-stars-btn" class="btn btn-ghost">
+          Illuminate All 21
+        </button>
+      </div>
+
+      <ul id="stars-grid" class="stars-grid" role="list" aria-label="21 reasons I love Kaviya">
+        <!-- Populated cleanly via JS -->
+      </ul>
+    </section>
+
+    <!-- NEW SURPRISE 1: CONNECT KAVIYA'S HEART CONSTELLATION -->
+    <section id="heart-constellation-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Interactive Sky Game • Connect Stars 1 → 8</p>
+        <h2>Draw Your Heart in the Stars</h2>
+        <p class="section-subtitle">
+          Tap the numbered stars from <strong>1 to 8</strong> in order to weave our golden constellation — or let the sky trace it for you.
+        </p>
+      </div>
+
+      <div class="constellation-game-card">
+        <div class="constellation-game-bar">
+          <span id="constellation-game-status" class="progress-badge" aria-live="polite">
+            Next star to tap: #1 of 8
+          </span>
+          <div class="cake-btn-row">
+            <button type="button" id="auto-trace-heart-btn" class="btn btn-secondary">
+              Auto-Trace Heart ✨
+            </button>
+            <button type="button" id="reset-heart-game-btn" class="btn btn-ghost">
+              Reset Sky
+            </button>
+          </div>
+        </div>
+
+        <div id="heart-sky-board" class="heart-sky-board" role="group" aria-label="Interactive star constellation puzzle">
+          <svg id="heart-sky-svg" class="heart-sky-svg" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+            <g id="heart-sky-lines"></g>
+          </svg>
+          <!-- 8 accessible star buttons positioned cleanly via JS -->
+        </div>
+
+        <div id="heart-constellation-reward" class="heart-constellation-reward" hidden>
+          <p class="tamil-whisper" lang="ta">
+            “விண்மீன்கள் கூட உன் பெயரைத் தான் வானில் எழுதுகின்றன, காவியா!”
+          </p>
+          <p>
+            Every star aligned to form a heart — just like every moment of my life points toward you, my angel. 💖
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: TAMIL KAVITHAI & THIRUKKURAL SANCTUARY -->
+    <section id="tamil-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">தமிழ் காவியம் • Poetry in Her Tongue</p>
+        <h2>Tamil Kavithai for My Angel</h2>
+        <p class="section-subtitle">
+          Handpicked Tamil verses, classical Thirukkural wisdom, and romantic blessings — complete with pronunciation and meaning.
+        </p>
+      </div>
+
+      <div class="kavithai-tabs" role="tablist" aria-label="Tamil poetry categories">
+        <button type="button" role="tab" id="tab-birthday" aria-selected="true" aria-controls="kavithai-stage" data-category="birthday" class="tab-btn is-active">
+          Birthday Blessings
+        </button>
+        <button type="button" role="tab" id="tab-love" aria-selected="false" aria-controls="kavithai-stage" data-category="love" class="tab-btn">
+          Angel Love
+        </button>
+        <button type="button" role="tab" id="tab-kural" aria-selected="false" aria-controls="kavithai-stage" data-category="kural" class="tab-btn">
+          Thirukkural
+        </button>
+      </div>
+
+      <article id="kavithai-stage" class="kavithai-card" role="tabpanel" aria-labelledby="tab-birthday">
+        <div class="kavithai-ornament" aria-hidden="true">❦</div>
+        <figure class="kavithai-figure">
+          <blockquote id="kavithai-tamil" class="tamil-verse" lang="ta">
+            <!-- Filled by JS -->
+          </blockquote>
+          <p id="kavithai-translit" class="kavithai-translit"></p>
+          <figcaption id="kavithai-meaning" class="kavithai-meaning"></figcaption>
+        </figure>
+
+        <div class="kavithai-actions">
+          <button type="button" id="prev-kavithai-btn" class="btn btn-ghost">
+            ← Previous
+          </button>
+          <button type="button" id="copy-kavithai-btn" class="btn btn-secondary">
+            Copy Quote 📋
+          </button>
+          <button type="button" id="next-kavithai-btn" class="btn btn-primary">
+            Next Kavithai →
+          </button>
+        </div>
+        <p id="kavithai-counter" class="kavithai-counter">Verse 1 of 3</p>
+      </article>
+    </section>
+
+    <!-- ACT V: INTERACTIVE BIRTHDAY CAKE & SKY LANTERN WISH -->
+    <section id="cake-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Make Your 21st Wish</p>
+        <h2>Blow Out the Candles</h2>
+        <p class="section-subtitle">
+          Tap each glowing candle to blow it out — or enable your microphone and literally blow toward your screen!
+        </p>
+      </div>
+
+      <div class="cake-arena">
+        <div class="cake-status-row">
+          <span id="candles-remaining-badge" class="progress-badge">7 of 7 candles glowing</span>
+          <div class="cake-btn-row">
+            <button type="button" id="mic-blow-btn" class="btn btn-secondary">
+              Use Microphone to Blow 🎤
+            </button>
+            <button type="button" id="blow-all-btn" class="btn btn-ghost">
+              Blow All Candles 🌬️
+            </button>
+            <button type="button" id="relight-candles-btn" class="btn btn-ghost" hidden>
+              Relight Candles 🔥
+            </button>
+          </div>
+        </div>
+
+        <p id="mic-feedback" class="mic-feedback" aria-live="polite"></p>
+
+        <!-- Custom Interactive Birthday Cake -->
+        <div class="cake-stage">
+          <div id="candles-row" class="candles-row" role="group" aria-label="Birthday cake candles">
+            <!-- 7 symbolic candles representing 21st glow (3x7) generated via JS -->
+          </div>
+          <div class="cake-visual" aria-hidden="true">
+            <div class="cake-tier cake-tier-top">
+              <div class="cake-icing"></div>
+              <span class="cake-monogram">21</span>
+            </div>
+            <div class="cake-tier cake-tier-bottom">
+              <div class="cake-icing"></div>
+              <div class="cake-pearls"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <div id="wish-unlocked-banner" class="wish-unlocked-banner" hidden>
+          <p class="eyebrow">Grand 21st Birthday Celebration</p>
+          <p class="tamil-whisper" lang="ta">உன் கனவுகள் அனைத்தும் நனவாகட்டும், காவியா!</p>
+          <p id="song-lyric-line" class="song-lyric-line" aria-live="polite">
+            🎶 Happy Birthday to You, Dear Angel Kaviya! 🎶
+          </p>
+          <div class="finale-btn-row">
+            <button type="button" id="open-wish-dialog-btn" class="btn btn-primary">
+              Launch Your Sky Lantern Wish 🏮
+            </button>
+            <button type="button" id="open-keepsake-btn" class="btn btn-secondary">
+              Download 21st Keepsake Card 👑
+            </button>
+            <button type="button" id="replay-finale-btn" class="btn btn-ghost">
+              Replay Song &amp; Fireworks 🎆
+            </button>
+          </div>
+        </div>
+
+        <div id="lantern-wishes-wall" class="lantern-wishes-wall" hidden>
+          <h3>Wishes Floating in Your Sky</h3>
+          <ul id="wishes-list" class="wishes-list" role="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SURPRISE 2: OPEN-WHEN SECRET ENVELOPES VAULT -->
+    <section id="open-when-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Secret Mood Letters • Sealed With Love</p>
+        <h2>“Open When…” Envelopes</h2>
+        <p class="section-subtitle">
+          Five secret letters waiting for every moment your heart needs a hug.
+          <span id="envelopes-progress-badge" class="progress-badge">0 of 5 opened</span>
+        </p>
+      </div>
+
+      <ul id="open-when-grid" class="open-when-grid" role="list" aria-label="Open when secret envelopes">
+        <!-- Populated cleanly via JS -->
+      </ul>
+
+      <p id="all-envelopes-unlocked-note" class="all-envelopes-note" hidden>
+        💌 All 5 secret envelopes opened — remember I’m always one call, one text, and one heartbeat away!
+      </p>
+    </section>
+
+    <!-- NEW SURPRISE 3: KAVIYA'S JAR OF LOVE WHISPERS -->
+    <section id="whisper-jar-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">Endless Compliments &amp; Promises</p>
+        <h2>Kaviya’s Jar of Love Whispers</h2>
+        <p class="section-subtitle">
+          Tap the glowing star jar anytime to pull out a golden whisper written in Tamil &amp; English just for you.
+        </p>
+      </div>
+
+      <div class="whisper-jar-arena">
+        <button type="button" id="draw-whisper-btn" class="star-jar-btn" aria-label="Tap the star jar to draw a love whisper">
+          <span class="jar-lid" aria-hidden="true"></span>
+          <span class="jar-glass" aria-hidden="true">
+            <span class="jar-stars">✦ ★ ✨ ✧ ♥</span>
+            <span class="jar-tag">Kaviya’s<br>Whispers</span>
+          </span>
+          <span class="jar-cta">Tap the Jar ✨</span>
+        </button>
+
+        <div class="whisper-display-card" aria-live="polite">
+          <p id="whisper-tamil-text" class="whisper-tamil" lang="ta">
+            “உன் ஒரு புன்னகை போதும், என் உலகமே ஒளிரும்!”
+          </p>
+          <p id="whisper-english-text" class="whisper-english">
+            One smile from you is enough to light up my entire universe. Tap the jar for another whisper!
+          </p>
+          <div class="whisper-card-actions">
+            <button type="button" id="next-whisper-btn" class="btn btn-primary">
+              Pull Another Whisper ✨
+            </button>
+            <button type="button" id="save-whisper-btn" class="btn btn-secondary">
+              Save Favorite 💖
+            </button>
+          </div>
+          <p id="whisper-counter-text" class="kavithai-counter">Whisper 1 of 16</p>
+        </div>
+      </div>
+
+      <div id="saved-whispers-wrap" class="saved-whispers-wrap" hidden>
+        <h3>Your Saved Favorite Whispers</h3>
+        <ul id="saved-whispers-list" class="wishes-list" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ACT VI: PLAYFUL QUESTION & SCRATCH-OFF SURPRISES -->
+    <section id="gifts-section" class="section-shell reveal-on-scroll">
+      <div class="section-header">
+        <p class="eyebrow">A Little Playful Magic</p>
+        <h2>Scratch &amp; Unwrap Your Surprises</h2>
+        <p class="section-subtitle">
+          First, answer one tiny question honestly… then scratch the three golden keepsake cards below!
+        </p>
+      </div>
+
+      <!-- Playful Question Box -->
+      <div class="playful-box" id="playful-box">
+        <h3 id="playful-question">Will you keep smiling just like this forever, Kaviya?</h3>
+        <div class="playful-actions" id="playful-actions">
+          <button type="button" id="yes-forever-btn" class="btn btn-primary">
+            Yes, Always! 💖
+          </button>
+          <button type="button" id="dodging-no-btn" class="btn btn-ghost">
+            Hmm, maybe not 🙈
+          </button>
+        </div>
+        <p id="playful-response" class="playful-response" hidden></p>
+      </div>
+
+      <!-- 3 Interactive Scratch-Off Cards -->
+      <div class="scratch-grid">
+        <article class="scratch-card-wrap">
+          <div class="scratch-card" data-card-index="0">
+            <div class="scratch-prize">
+              <span class="prize-icon" aria-hidden="true">🌹</span>
+              <h4>Surprise #1</h4>
+              <p class="prize-title">Golden Hour Date Night</p>
+              <p class="prize-desc">Your favorite food, long walks, uninterrupted laughter, and zero clock-watching — redeemed anytime you say.</p>
+            </div>
+            <canvas class="scratch-canvas" width="320" height="220" aria-label="Scratch card 1: Golden Hour Date Night"></canvas>
+          </div>
+          <button type="button" class="btn btn-ghost scratch-reveal-btn" data-scratch-target="0">
+            Tap to Reveal Card #1 ✨
+          </button>
+        </article>
+
+        <article class="scratch-card-wrap">
+          <div class="scratch-card" data-card-index="1">
+            <div class="scratch-prize">
+              <span class="prize-icon" aria-hidden="true">🌙</span>
+              <h4>Surprise #2</h4>
+              <p class="prize-title">21 Wishes &amp; Listening Ears</p>
+              <p class="prize-desc">Whenever life gets noisy, I’ll always be your quiet harbor, your loudest cheerleader, and your safest place.</p>
+            </div>
+            <canvas class="scratch-canvas" width="320" height="220" aria-label="Scratch card 2: 21 Wishes"></canvas>
+          </div>
+          <button type="button" class="btn btn-ghost scratch-reveal-btn" data-scratch-target="1">
+            Tap to Reveal Card #2 ✨
+          </button>
+        </article>
+
+        <article class="scratch-card-wrap">
+          <div class="scratch-card" data-card-index="2">
+            <div class="scratch-prize">
+              <span class="prize-icon" aria-hidden="true">🎁</span>
+              <h4>Surprise #3</h4>
+              <p class="prize-title">Your Real-World Gift Awaits</p>
+              <p class="prize-desc" id="custom-gift-note">A special birthday surprise is wrapped and waiting for December 6th — plus a big warm hug!</p>
+            </div>
+            <canvas class="scratch-canvas" width="320" height="220" aria-label="Scratch card 3: Real-World Gift"></canvas>
+          </div>
+          <button type="button" class="btn btn-ghost scratch-reveal-btn" data-scratch-target="2">
+            Tap to Reveal Card #3 ✨
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" inert>
+    <p class="footer-tamil" lang="ta">
+      என் இதயத்திற்குச் சொந்தமானவளுக்கு இனிய 21-வது பிறந்தநாள் நல்வாழ்த்துகள்!
+    </p>
+    <p class="footer-credit">
+      Crafted with endless love for <strong>Kaviya</strong> (<time datetime="2005-12-06">06/12/2005</time>)
+      <span id="footer-sender-wrap">by <strong id="footer-sender-name">Your Forever Person</strong></span>.
+    </p>
+  </footer>
+
+  <!-- DIALOG 1: Sealed Love Letter -->
+  <dialog id="letter-dialog" class="celestial-dialog" closedby="any" aria-labelledby="letter-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <p class="eyebrow">Sealed With Love</p>
+        <button type="button" class="dialog-close-btn" data-close-dialog="letter-dialog" aria-label="Close love letter">
+          ✕
+        </button>
+      </div>
+      <h1 id="letter-dialog-title" class="dialog-title">Dearest Kaviya,</h1>
+      <div class="letter-body">
+        <p class="tamil-letter-quote" lang="ta">
+          “குறிஞ்சி பூ மலர்வதை காண வருடங்கள் காத்திருக்க தேவையில்லை... வருடந்தோறும் உன் பிறந்தநாள் வருவதினால்!”
+        </p>
+        <p>
+          As December 6th approaches and you step into your <strong>21st year</strong>, I wanted you to have a little corner of the sky that belongs only to you.
+        </p>
+        <p id="custom-letter-paragraph">
+          Thank you for every smile that turns ordinary days into memories, every gentle word that feels like home, and for simply being the angel you are. Whether it is today in advance or at midnight when the candles glow, you deserve a lifetime of warmth, peace, and magic.
+        </p>
+        <p class="letter-signoff">
+          Happy Advance 21st Birthday, my angel.<br>
+          <span id="letter-sender-signature">Forever yours ❤️</span>
+        </p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary" data-close-dialog="letter-dialog">
+          Keep This in My Heart ✨
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 2: Launch Sky Lantern Wish -->
+  <dialog id="wish-dialog" class="celestial-dialog" closedby="any" aria-labelledby="wish-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <p class="eyebrow">21st Birthday Ritual</p>
+        <button type="button" class="dialog-close-btn" data-close-dialog="wish-dialog" aria-label="Close wish dialog">
+          ✕
+        </button>
+      </div>
+      <h1 id="wish-dialog-title" class="dialog-title">Whisper a Wish to the Stars</h1>
+      <form id="wish-form" class="dialog-form">
+        <label for="wish-input" class="form-label">What does your heart wish for at 21, Kaviya?</label>
+        <span id="wish-hint" class="form-hint">Your wish will light up a floating lantern in the night sky.</span>
+        <textarea id="wish-input" rows="3" maxlength="160" required aria-describedby="wish-hint" placeholder="Peace, laughter, adventures together..."></textarea>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="wish-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary">Release Lantern 🏮</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 3: Personalize Sender Name & Custom Note -->
+  <dialog id="personalize-dialog" class="celestial-dialog" closedby="any" aria-labelledby="personalize-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <p class="eyebrow">Customize Before Sharing</p>
+        <button type="button" class="dialog-close-btn" data-close-dialog="personalize-dialog" aria-label="Close personalize panel">
+          ✕
+        </button>
+      </div>
+      <h1 id="personalize-dialog-title" class="dialog-title">Make It Uniquely Yours</h1>
+      <form id="personalize-form" class="dialog-form">
+        <label for="sender-name-input" class="form-label">Your Name / Nickname</label>
+        <input id="sender-name-input" type="text" maxlength="40" autocomplete="name" placeholder="e.g., Yours forever, Karthik">
+
+        <label for="custom-note-input" class="form-label">Personal Love Letter Note</label>
+        <textarea id="custom-note-input" rows="3" maxlength="400" placeholder="Add a special memory or inside joke for Kaviya..."></textarea>
+
+        <label for="custom-gift-input" class="form-label">Scratch Card #3 Surprise Text</label>
+        <input id="custom-gift-input" type="text" maxlength="120" placeholder="e.g., Check your bag for the velvet box on Dec 6!">
+
+        <div class="share-link-box" id="share-link-box" hidden>
+          <label for="share-url-output" class="form-label">Personalized Link (copy &amp; send to Kaviya)</label>
+          <div class="share-row">
+            <input id="share-url-output" type="text" readonly>
+            <button type="button" id="copy-share-url-btn" class="btn btn-secondary">Copy</button>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" id="reset-personalize-btn" class="btn btn-ghost">Reset</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Generate Link ✨</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 4: Personalized 21st Celestial Keepsake Card -->
+  <dialog id="keepsake-dialog" class="celestial-dialog keepsake-dialog" closedby="any" aria-labelledby="keepsake-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <p class="eyebrow">Forever Memento • 06/12/2005 → 06/12/2026</p>
+        <button type="button" class="dialog-close-btn" data-close-dialog="keepsake-dialog" aria-label="Close keepsake card">
+          ✕
+        </button>
+      </div>
+      <h1 id="keepsake-dialog-title" class="dialog-title">Kaviya’s 21st Keepsake Card</h1>
+      <p class="form-hint">
+        Featuring the exact moon from the night you were born, Tamil poetry, and your 21st birthday wish.
+      </p>
+      <div class="keepsake-preview-wrap">
+        <canvas id="keepsake-canvas" width="900" height="1125" class="keepsake-canvas" aria-label="Generated 21st birthday keepsake card for Kaviya"></canvas>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog="keepsake-dialog">Close</button>
+        <button type="button" id="download-keepsake-btn" class="btn btn-primary">
+          Save Keepsake PNG 📸
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 5: Open-When Secret Envelope Reader -->
+  <dialog id="open-when-dialog" class="celestial-dialog" closedby="any" aria-labelledby="open-when-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <p id="open-when-dialog-eyebrow" class="eyebrow">Secret Envelope</p>
+        <button type="button" class="dialog-close-btn" data-close-dialog="open-when-dialog" aria-label="Close secret envelope">
+          ✕
+        </button>
+      </div>
+      <h1 id="open-when-dialog-title" class="dialog-title">Open When…</h1>
+      <div class="letter-body">
+        <p id="open-when-tamil" class="tamil-letter-quote" lang="ta"></p>
+        <p id="open-when-body"></p>
+        <p id="open-when-signoff" class="letter-signoff"></p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary" data-close-dialog="open-when-dialog">
+          Fold Safely in My Heart 💌
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
